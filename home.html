@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Posture Monitor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        }
+        
+        .warning-section {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn {
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timer-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 0deg, #3B82F6 var(--progress), #E5E7EB 0deg);
+        }
+        
+        .status-indicator {
+            transition: all 0.3s ease;
+        }
+
+        .warning-container {
+            display: none;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Control Panel -->
+        <div class="glass-card p-8 mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Smart Posture Monitor</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="space-y-4">
+                    <button onclick="startMonitoring()" class="btn w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Start Monitoring
+                    </button>
+                    <button onclick="stopMonitoring()" class="btn w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+                        </svg>
+                        Stop Monitoring
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <button onclick="toggleLED(1)" class="btn w-full bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold py-3 px-6 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        Turn On Light
+                    </button>
+                    <button onclick="toggleLED(0)" class="btn w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        Turn Off Light
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Status Panel -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="status-indicator p-6 bg-blue-50 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Light Level</h3>
+                    <p id="light_level" class="text-3xl font-bold text-blue-600">--</p>
+                </div>
+                <div class="status-indicator p-6 bg-purple-50 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">LED Brightness</h3>
+                    <p id="led_brightness" class="text-3xl font-bold text-purple-600">--</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Section -->
+        <div id="warningContainer" class="warning-container">
+            <div class="glass-card p-8 warning-section">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Image Column -->
+                    <div class="flex justify-center">
+                        <img id="postureImage" src="" alt="lyding Posture" class="rounded-lg shadow-lg max-h-96 object-contain">
+                    </div>
+            <!-- Warning Text and Controls Column -->
+                    <div class="flex flex-col items-center justify-center space-y-6">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 text-yellow-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Posture Warning</h2>
+                            <p class="text-lg text-gray-600 mb-6">You have been lyding too long. Do you want to turn off the light?</p>
+                        </div>
+                        
+                        <div class="timer-ring" style="--progress: 100%">
+                            <div class="w-full h-full bg-white rounded-full flex items-center justify-center">
+                                <span id="timer" class="text-2xl font-bold text-blue-600">20</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button onclick="respondToWarning('yes')" class="btn bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-lg">
+                                Yes
+                            </button>
+                            <button onclick="respondToWarning('no')" class="btn bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-8 rounded-lg">
+                                No
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let warningTimeout;
+        let timerInterval;
+
+        function toggleLED(state) {
+            fetch(`/led/${state}`, { method: 'POST' });
+        }
+
+        function startMonitoring() {
+            fetch('/start_monitoring', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data.message);
+                    startImageCheck();
+                });
+        }
+
+        function stopMonitoring() {
+            fetch('/stop_monitoring', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => console.log(data.message));
+        }
+
+        function startImageCheck() {
+            setInterval(checkNewImages, 1000);
+        }
+
+        function checkNewImages() {
+            fetch('/check_new_images')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.new_image) {
+                        showWarning(data.image_path);
+                    }
+                });
+        }
+            function showWarning(imagePath) {
+            document.getElementById('postureImage').src = imagePath;
+            document.getElementById('warningContainer').style.display = 'block';
+
+            let timeLeft = 20;
+            document.getElementById('timer').textContent = timeLeft;
+
+            if (timerInterval) clearInterval(timerInterval);
+            if (warningTimeout) clearTimeout(warningTimeout);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                // Update timer ring progress
+                const progress = (timeLeft / 20) * 100;
+                document.querySelector('.timer-ring').style.setProperty('--progress', `${progress}%`);
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+
+            warningTimeout = setTimeout(() => {
+                fetch('/respond_to_warning', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ response: 'yes' })
+                });
+                hideWarning();
+                toggleLED(0); // Turn off light automatically
+                alert('No response received - Light turned off');
+            }, 20000);
+        }
+
+        function respondToWarning(response) {
+            clearTimeout(warningTimeout);
+            clearInterval(timerInterval);
+
+            fetch('/respond_to_warning', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ response: response })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideWarning();
+                if (response === 'yes') {
+                    toggleLED(0); // Turn off light immediately
+                }
+                console.log(data.message);
+            });
+        }
+
+        function hideWarning() {
+            document.getElementById('warningContainer').style.display = 'none';
+        }
+
+        function updateStatus() {
+            fetch('/get_status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('light_level').innerText = data.light_level;
+                    document.getElementById('led_brightness').innerText = data.led_brightness;
+                });
+        }
+
+        setInterval(updateStatus, 1000);
+    </script>
+</body>
+</html>
+            

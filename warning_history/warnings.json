@@ -1,0 +1,176 @@
+[
+  {
+    "timestamp": "2024-11-19T16:06:24.188792",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_160610_66.1.jpg",
+    "response": "dismissed",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T16:10:19.810351",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_161007_93.0.jpg",
+    "response": "dismissed",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T16:12:33.440106",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_161007_93.0.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T16:40:21.291032",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_163247_81.8.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T17:07:43.445685",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_170724_67.5.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T17:08:56.260049",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_170835_95.4.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-11-19T17:10:11.535037",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_170956_95.4.jpg",
+    "response": "dismissed",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-12-21T16:14:44.271811",
+    "image_path": "lyding_posture_images/lyding_posture_20241119_170956_95.4.jpg",
+    "response": "dismissed",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-12-21T16:17:56.482740",
+    "image_path": "lyding_posture_images/lyding_posture_20241221_161748_90.0.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-12-21T18:51:49.816112",
+    "image_path": "lyding_posture_images/lying_posture_20241221_185118_50.4.jpg",
+    "response": "dismissed",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-12-21T18:55:25.351299",
+    "image_path": "lyding_posture_images/lying_posture_20241221_185516_80.8.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2024-12-21T19:20:31.536077",
+    "image_path": "lyding_posture_images/lying_posture_20241221_192022_99.6.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T15:34:57.317906",
+    "image_path": "lyding_posture_images/lying_posture_20250102_153436_69.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T16:45:49.439905",
+    "image_path": "lyding_posture_images/lying_posture_20250102_164528_66.7.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T16:48:23.418615",
+    "image_path": "lyding_posture_images/lying_posture_20250102_164803_73.1.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:00:51.561625",
+    "image_path": "lyding_posture_images/lying_posture_20250102_164803_73.1.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:22:06.560105",
+    "image_path": "lyding_posture_images/lying_posture_20250102_164803_73.1.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:25:21.500525",
+    "image_path": "lyding_posture_images/lying_posture_20250102_172501_71.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:30:35.655623",
+    "image_path": "lyding_posture_images/lying_posture_20250102_172501_71.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:31:35.660426",
+    "image_path": "lyding_posture_images/lying_posture_20250102_172501_71.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:32:35.648724",
+    "image_path": "lyding_posture_images/lying_posture_20250102_172501_71.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:44:26.060791",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174405_79.9.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:45:12.034837",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174451_99.8.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:48:04.009153",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174751_99.7.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:49:41.035642",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174920_69.3.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T17:53:21.945550",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174920_69.3.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T18:08:19.691658",
+    "image_path": "lyding_posture_images/lying_posture_20250102_174920_69.3.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T18:09:50.511370",
+    "image_path": "lyding_posture_images/lying_posture_20250102_180929_71.4.jpg",
+    "response": "turned_off",
+    "duration": 20
+  },
+  {
+    "timestamp": "2025-01-02T18:17:20.492718",
+    "image_path": "lyding_posture_images/lying_posture_20250102_181700_99.6.jpg",
+    "response": "turned_off",
+    "duration": 20
+  }
+]
